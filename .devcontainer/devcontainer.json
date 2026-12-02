@@ -1,0 +1,37 @@
+{
+  "name": "Autobots ROS 2 Jazzy",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "root",
+  "overrideCommand": true,
+  "runArgs": [
+    "--name",
+    "Autobots"
+  ],
+  "remoteEnv": {
+    "ROS_DISTRO": "jazzy",
+    "DISPLAY": "host.docker.internal:0",
+    "QT_X11_NO_MITSHM": "1",
+    "LIBGL_ALWAYS_SOFTWARE": "1"
+  },
+  "postCreateCommand": "bash .devcontainer/setup-turtlebot3.sh",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "ROS 2 Bash",
+        "terminal.integrated.profiles.linux": {
+          "ROS 2 Bash": {
+            "path": "/bin/bash",
+            "args": [
+              "-c",
+              "source /opt/ros/jazzy/setup.bash && if [ -f /workspace/install/setup.bash ]; then source /workspace/install/setup.bash; fi && exec bash -i"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

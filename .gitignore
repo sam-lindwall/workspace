@@ -1,0 +1,11 @@
+build/
+install/
+log/
+src/turtlebot3/
+src/turtlebot3_msgs/
+src/turtlebot3_simulations/
+src/DynamixelSDK/
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
