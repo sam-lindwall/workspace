@@ -66,10 +66,5 @@ ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
 # Terminal 2: teleop
 ros2 run turtlebot3_teleop teleop_keyboard
 
-# Nav2 with a known map
-# [paste the launch command you used]
 ```
 
-## Demo
-
-[Screenshot or GIF of the robot reaching a Nav2 goal in RViz/Gazebo]
